@@ -1,0 +1,13 @@
+# CPU-only synthetic task used by the tests and for a quick end-to-end check.
+benchmark:
+  name: toy
+  kwargs: {num_stages: 4, horizon: 8, max_decisions: 12}
+policy: {type: toy}
+clip: toy
+dags: null
+num_candidates: 8
+num_families: 4
+seed: 0
+device: cpu
+controller: {mode: passcritic, recovery: routed, max_recovery_rounds: 2, max_decisions: 12}
+memory: {enabled: true}

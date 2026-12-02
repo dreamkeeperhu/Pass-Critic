@@ -1,0 +1,29 @@
+# CALVIN ABC->D, official 5-subtask chains on scene D (critic trained on scenes A/B/C).
+benchmark:
+  name: calvin
+  kwargs:
+    dataset_path: /path/to/calvin/dataset/task_ABC_D
+    num_chains: 1000
+    execute_steps: 5
+policy:
+  type: openpi
+  config_name: pi05_calvin             # OpenPI train config of your pi0.5 CALVIN checkpoint
+  checkpoint_dir: /path/to/pi05_calvin_checkpoint
+  action_horizon: 10
+clip: openai/clip-vit-base-patch32
+dags: dags/calvin.json
+progress_estimator: checkpoints/progress.pt
+critic: checkpoints/critic_calvin.pt
+thresholds: checkpoints/thresholds_calvin.json
+num_candidates: 8
+num_families: 4
+family_correlation: 0.5
+seed: 0
+device: cuda
+controller:
+  mode: passcritic
+  recovery: routed
+  max_recovery_rounds: 2
+  max_decisions: 72
+memory:
+  enabled: false

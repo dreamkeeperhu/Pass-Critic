@@ -1,0 +1,29 @@
+# ManiSkill3 PutOnPlateInScene25Main with the SFT or RL-finetuned pi0.5 base (RLinf).
+benchmark:
+  name: maniskill3
+  kwargs:
+    env_id: PutOnPlateInScene25Main-v3
+    execute_steps: 5
+    max_steps: 80
+policy:
+  type: openpi
+  config_name: pi05_maniskill           # OpenPI train config of the SFT or RL-FT checkpoint
+  checkpoint_dir: /path/to/pi05_maniskill_sft_or_rl
+  action_horizon: 10
+clip: openai/clip-vit-base-patch32
+dags: dags/maniskill3.json
+progress_estimator: checkpoints/progress.pt
+critic: checkpoints/critic_maniskill3.pt
+thresholds: checkpoints/thresholds_maniskill3.json
+num_candidates: 8
+num_families: 4
+family_correlation: 0.5
+seed: 0
+device: cuda
+controller:
+  mode: passcritic
+  recovery: routed
+  max_recovery_rounds: 2
+  max_decisions: 16
+memory:
+  enabled: false

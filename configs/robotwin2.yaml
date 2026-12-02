@@ -1,0 +1,40 @@
+# RoboTwin 2.0 Rep10 (10 bimanual tasks, official 50-step chunks and checkers).
+benchmark:
+  name: robotwin2
+  kwargs:
+    root: /path/to/RoboTwin          # RoboTwin 2.0 repository root
+    task_config: demo_clean
+    chunk_steps: 50
+policy:
+  type: openpi
+  config_name: pi05_aloha_robotwin   # OpenPI train config of your pi0.5 RoboTwin checkpoint
+  checkpoint_dir: /path/to/pi05_robotwin_checkpoint
+  action_horizon: 50
+clip: openai/clip-vit-base-patch32
+dags: dags/robotwin2.json
+progress_estimator: checkpoints/progress.pt
+critic: checkpoints/critic_robotwin2.pt
+thresholds: checkpoints/thresholds_robotwin2.json
+num_candidates: 8          # K: one anchor + 7 challengers
+num_families: 4            # seed families
+family_correlation: 0.5
+seed: 0
+device: cuda
+controller:
+  mode: passcritic         # greedy | constant_anchor | random | scalar_ungated | scalar_gated | fourway_ungated | fourway_gated | passcritic
+  recovery: routed         # routed | blind
+  max_recovery_rounds: 2   # B
+  max_decisions: 40
+memory:
+  enabled: false           # true for the Dual Memory arms
+  retrieval_pathway: true
+  generation_pathway: true
+  shuffle_judgments: false
+  top_k: 4
+  active_window: 256
+collect:
+  max_decisions: 40
+  continuation_decisions: 40
+  explore_prob: 0.2
+  perturbations: 2
+  memory_dropout: 0.5

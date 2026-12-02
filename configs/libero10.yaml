@@ -1,0 +1,32 @@
+# LIBERO-10 (LIBERO-Long): 10 tasks x 20 official initial states.
+benchmark:
+  name: libero10
+  kwargs:
+    suite: libero_10
+    execute_steps: 5
+    max_steps: 520
+policy:
+  type: openpi
+  config_name: pi05_libero
+  checkpoint_dir: gs://openpi-assets/checkpoints/pi05_libero
+  action_horizon: 10
+clip: openai/clip-vit-base-patch32
+dags: dags/libero10.json
+progress_estimator: checkpoints/progress.pt
+critic: checkpoints/critic_libero10.pt
+thresholds: checkpoints/thresholds_libero10.json
+num_candidates: 8
+num_families: 4
+family_correlation: 0.5
+seed: 0
+device: cuda
+controller:
+  mode: passcritic
+  recovery: routed
+  max_recovery_rounds: 2
+  max_decisions: 110
+memory:
+  enabled: false
+collect:
+  max_decisions: 110
+  continuation_decisions: 110
